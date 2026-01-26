@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="theme-color" content="hsl(35, 36%, 95%)">
+  <title>Arcan-A12: Weaving a different web</title>
+
+
+  <meta name="description" content="
+
+
+
+        Arcan-A12: Weaving a Different Web
+        26 Jan 2026
+
+
+
+
+
+
+
+     ..." />
+
+
+  <meta name="keywords" content="" />
+
+  <link rel="canonical" href="https://divergent-desktop.org/blog/2020/08/10/principles-overview/">
+  <link rel="alternate" type="application/rss+xml" title="Diverging the Desktop <br>in search for better human computing interfaces" href="https://divergent-desktop.org/feed.xml" />
+  <span itemprop='author'><meta name="author" content="Bjorn Stahl"><span itemprop='author'></span>
+
+  <link href="/favicon.png" rel="icon">
+  <link rel="stylesheet" href="//brick.a.ssl.fastly.net/PT+Serif:400,400i,700,700i:f/Source+Code+Pro:400,600:f">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.5/css/bootstrap.min.css" integrity="sha384-AysaV+vQoT3kOAXZkl02PThvDr8HYKPZhNT5h/CXfBThSRXQ6jW5DO2ekP5ViFdi" crossorigin="anonymous">
+  <link rel="stylesheet" href="main.css">
+
+  <script type="text/javascript">
+    window.MathJax = {
+      tex2jax: {
+        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+        processEscapes: true
+      },
+
+      TeX: {
+        equationNumbers: { autoNumber: "AMS" }
+      },
+
+      CommonHTML: {
+        scale: 90
+      }
+    };
+  </script>
+  <script type="text/javascript" async
+src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+</head>
+
+  <body>
+    <div class="post">
+  <div class="container main">
+    <div class="row">
+      <header>
+        <center><span itemprop="name"><h1>Arcan-A12: Weaving a Different Web</h1></span></center>
+        <center><p>26 Jan 2026</p></center>
+        <center><span class="small-ornament"><svg viewBox="0 0 290 320">
+          <path d="M280.2656 245.3906 Q280.2656 263.25 261.8438 271.9688 Q247.9219 278.7188 227.8125 278.7188 Q235.2656 269.8594 235.2656 256.5 Q235.2656 231.8906 214.4531 217.125 Q196.0312 204.0469 170.2969 204.0469 Q143.5781 204.0469 108.8438 221.0625 L118.9688 231.4688 Q154.4062 267.8906 168.3281 267.8906 Q181.125 267.8906 181.125 255.9375 Q181.125 248.3438 173.5312 243.5625 Q167.0625 239.3438 159.0469 239.3438 Q154.6875 239.3438 148.6406 241.4531 Q158.625 220.0781 173.9531 220.0781 Q184.5 220.0781 191.8828 228.0938 Q199.2656 236.1094 199.2656 246.6562 Q199.2656 265.5 184.3594 277.875 Q170.2969 289.4062 151.0312 289.4062 Q118.6875 289.4062 81.4219 251.0156 L72.1406 241.4531 Q53.5781 249.4688 39.375 249.4688 Q26.4375 249.4688 17.1562 240.9609 Q7.875 232.4531 7.875 219.5156 Q7.875 203.9062 19.125 193.9219 Q29.9531 184.5 45.8438 184.5 Q70.0312 184.5 98.2969 211.6406 Q111.5156 202.2188 127.5469 185.4844 L134.5781 178.1719 Q174.5156 136.6875 204.8906 136.6875 Q231.4688 136.6875 231.4688 155.25 Q231.4688 173.5312 204.3281 177.3281 Q206.4375 172.8281 206.4375 170.1562 Q206.4375 159.3281 193.3594 159.3281 Q175.2188 159.3281 144.2812 189 L137.1094 195.8906 Q165.2344 185.7656 191.25 185.7656 Q221.7656 185.7656 248.3438 200.1094 Q280.2656 217.2656 280.2656 245.3906 ZM61.1719 230.4844 Q44.5781 215.2969 37.2656 215.2969 Q27.9844 215.2969 27.9844 223.4531 Q27.9844 234.4219 42.75 234.4219 Q51.1875 234.4219 61.1719 230.4844z"/>
+        </svg></span></center>
+      </header>
+    </div>
+    <div class="row">
+      <div class="col-md-1"></div>
+      <div class="col-md-8 offset-md-1">
+        <article lang="en">
+					<p>This article is a companion piece to <a href="https://arcan-fe.com/?p=7841">“Arcan Explained: A browser for
+						different Webs”</a> which covered how Arcan works as a browser engine.
+Some key takeaways from that article are:</p>
+<ul>
+<li><p>The focus is only on running networked applications where the
+outermost one takes on the responsibilities of window management and
+display control, becoming the ‘desktop’.</p></li>
+<li><p>Document browsing is a compilation step through separate tools
+that generates a signed, shareable application package.</p></li>
+<li><p>It is recursive (an application can embed others, including
+itself) and can compose and interact with allow-listed local
+software.</p></li>
+<li><p>Media decoding, media transforms, network communication and
+system integration are all delegated to per-instance sets of
+interchangeable privilege-separated programs.</p></li>
+</ul>
+<p>It is essentially a browser take on a microkernel architecture. The
+choice in network communication program will control resource retrieval,
+link resolution, discovery and so on. This determines what kind of a web
+you end up in.</p>
+<p>The reason why this is posted here and not on the main Arcan site is
+to emphasise this decoupling. It is but one possible solution, and there
+will be better ideas out there, without someone having to boil the ocean
+in order to try them out.</p>
+<p>This article covers the design and choices of the included default
+implementation (<code>afsrv_net</code>), its command-line helper tool
+(<code>arcan-net</code>) and how they leverage the A12 protocol to form
+a web.</p>
+<p>It is organised as follows:</p>
+<p>In <a href="#recalling-the-old-ways">Recalling the old ways</a>
+we take a trip down memory lane back to the days of bulletin board systems to
+look for good bits to bring back into style.</p>
+<p>In <a href="#a-frayed-web-of-separate-worlds">A frayed web of separate worlds</a>
+we argue that the ‘World Wide Web’ is anything but ‘World Wide’ and cover a set
+of problems that we want our solution to cover.</p>
+<p>In <a href="#a12-as-protocol">A12 as protocol</a> we go through the characteristics of the
+protocol that we are building the rest on top of.</p>
+<p>In <a href="#a12-web">A12 Web</a> we layer in designs to address the problems of a frayed
+web using the A12 protocol, along with some properties we want it to
+have.</p>
+<p>Finally, in <a href=#developer-story>Developer Story</a> we get practical and go through the use
+of the tools available to actually build something.</p>
+<h1 id="recalling-the-old-ways">Recalling the old ways</h1>
+<p>My early access to the Internet started through Bulletin Board
+Systems, specifically ones that translated select Usenet discussion
+groups and relayed e-mail over a system called ‘Echomail’.</p>
+<p>If those words are unfamiliarly to you, a BBS was mainly someone
+sharing a slice of their computer to others over a telephone network.
+This was served to one or a few people at a time because each active
+connection required a designated telephone line and those were
+expensive.</p>
+<p>See also: <a
+href="https://archive.org/details/BBS.The.Documentary">The BBS
+documentary</a>.</p>
+<p>Most of the boards I frequented had a very personal feel to them. It
+was more like being allowed inside someone’s computing living room than
+being presented with a streamlined and well-dressed corporate
+facade.</p>
+<center><figure><img src="bbs.webp">
+<figcaption>A representative example of the BBS 'aesthetic'</figcaption></figure></center>
+<p>It was at once both intimate and intimidating on the rare few
+occasions when the SysOp (“System Operator”) decided to “break into
+chat” and your browsing of the local wares was interrupted by a
+seemingly inescapable one-to-one chat window.</p>
+<p>Finding out about these places was an interesting journey in itself.
+Initial <em>discovery</em> was by word of mouth through a friend of a
+friend. As things sobered up, magazines took to providing listings. Here
+the experiences were on the milder side. There was less profanity and
+rarely mischief manuals (such as <a href="https://en.wikipedia.org/wiki/The_Anarchist_Cookbook">“the Anarchist’s Cookbook”</a>), erotica or
+pirated software. Secondary discovery came through
+<a href="http://bbslist.textfiles.com/sweden/0451/0451.txt">sitelists</a>
+which the sysops curated themselves, or that someone had dumped into a shared
+upload directory or snuck into the ‘release information’ files packaged inside
+some piece of downloadable software.</p>
+<p>Often enough a phone number did not actually lead to the board in
+question. Instead of the familiar tone of the modem connection handshake
+you got the voice of someone who did not appreciate being woken up at
+two in the morning – perhaps you had misread the operating hours/days
+(not everything was 24/7) or the sysop had grown tired of it all and
+closed the thing down. Such is life.</p>
+<p>From this shallow description alone we can see the outline of some
+sort of troubled web story: Through word of mouth <em>links</em> between
+a named entry (Larry’s Land of Leisure and Suites thereof) and an
+<em>address</em> (here, phone-number) you could access resources,
+including <em>links</em> to other resources.</p>
+<p>As far as links go, they were not particularly good:</p>
+<ul>
+<li><p>Unidirectional - unless told, the one being linked to was unaware
+of who referred to them and thus had no say as to whether the extra
+attention was appreciated or not.</p></li>
+<li><p>Non-descriptive - you had to try and resolve the link to figure
+out what it actually linked to, or if it was even valid in the first
+place.</p></li>
+<li><p>Constraints as a side channel - “open between 08.00pm to 06.00am
+Fri-Sun” was something that might be mentioned on a login screen (less
+than helpful) or on the sitelist. Accuracy varied wildly.</p></li>
+<li><p>Local resources were not addressable - you could point someone in
+the general direction of something, but once they were connected to the
+board itself the true hunt began.</p></li>
+<li><p>Local termination - resolving a link does not let you find
+further ones without processing the resources at the linked
+location.</p></li>
+<li><p>Ephemeral - should the address mapping change, there is no
+mechanism to rediscover the linked resource through other paths in the
+network.</p></li>
+</ul>
+<p>Much of this and more still apply to links on the world “wide” web.
+To their credit URLs did fix addressing local resources (for a time) and
+DNS did something about the ephemerality, only to be undone by
+shortening services.</p>
+<p>Still, think how much less useful even the first versions of HTML
+would have been without local resources being part of the language of
+the ‘link’. The technical solution is about as trivial as can be, yet
+the consequences are massive.</p>
+<p>As a snack for thought, take the ‘local termination’ part: this is
+rather unusual if you think about the underlying data structure; it is a
+graph, but it is not exposed as such. A link may lead to other links,
+but first you need to ‘scrape’ (download, parse, extract) them from the
+outer resource.</p>
+<p>This left a big discoverability hole to fill, one big enough to spawn
+some of the wealthiest companies in the world. It may be tempting to
+think how things would turn out if the other weaknesses had been
+addressed as well.</p>
+<p>The obvious elephant in the room is Ted Nelson’s poetic <a
+href="https://www.xanadu.net">Xanadu</a> and how it keeps being brought
+up as the ‘what could have been’ solution because it used backlinks to
+avoid unidirectionality and transclusions for subcontent referencing.
+</p>
+<center><figure><img src="transclusion.gif"><figcaption>Xanadu transclusions</figcaption></figure></center>
+<p>Alas, the rest of its ‘web as living document’ story had a very niche appeal,
+and the browser part was vapourware for the longest time and then very quirky
+and unintuitive. As important as the linking story is for the base layer of a
+web, there also needs to be something there: content is king.</p>
+<p>Tech doesn’t just go away, but rather move into one of many
+retirement homes for <a
+href="https://www.telnetbbsguide.com/">retrocomputing romantics</a>. I
+don’t recall a strong inflection point where the BBS stopped being my
+primary source for information and exploration, it “just happened” as an
+uncoordinated silent shift. The Internet just naturally became the new
+default, but the transition and loss of something could be felt.</p>
+<p>The real kicker was the shift in discovery, with search engines as
+the natural new starting point, some being Web while also somehow not
+being ‘Web’, like NTNU.no’s FTP search. They quickly became the way to
+discover content. More seasoned explorers, like the late and great <a
+href="https://fravia.accessroot.com/">+Fravia</a> pivoted from using
+disassemblers and debuggers to reverse the dynamic structure of
+computing, to unpacking the search engine ‘command-line’ to reverse the
+structure of the web.</p>
+<p>Other discovery solutions were curated collections of links as
+‘portals’, like the original Yahoo. Those were similar to magazine
+sitelists, which also switched to providing links as URLs rather than
+phone numbers.</p>
+<center><figure><img src="yahoo.png"><figcaption>Yahoo as portal for Web Discovery (1995)</figcaption></figure></center>
+<p>It might seem comical and distant now but there was real value in
+buying a computer magazine for suggestions on where to go on the web.
+Several Internet Service Providers at the time did go through the extra
+effort of bundling subscriptions to such magazines. Still even echoes of
+BBS form discovery remained for a while in the shape of ‘Web rings’ and
+IRC chatbots serving sitelists.</p>
+<p>To shorten the story somewhat I will skip past the evolution of
+forums into ‘community’ sites, how they were replaced by ‘social media’
+and so on. Instead I will simply suggest that the ‘web’ oscillates
+between different modalities, like (open, distributed, public) to
+(closed, centralised, invite-only). The nudge needed to switch the trend
+from the one to the other, is spam.</p>
+<center><figure><img src="futurama.gif">
+<figcaption>Future Internet according to Futurama, A Bicyclops Built for Two (2000)</figure></center>
+<p>The ‘open web’ has, to me, become the least useful resource on the
+Internet, and that rapidly accelerated to large hadron levels with the
+sheer amount of bullshit synthesis that has weaseled its way in between
+me and whatever I was searching for or whoever I was communicating
+with.</p>
+<p>I am anything but alone in feeling this disconnect. For a well worded
+view on the matter, look no further than <a
+href="https://ploum.net/2023-08-01-splitting-the-web.html">Splitting the
+Web</a>. That is, if your browser still allows you to, and the link is
+still working.</p>
+<h1 id="a-frayed-web-of-separate-worlds">A frayed web of separate
+worlds</h1>
+<p>One thing that the many web pundits I have spoken to over the years
+have in common when asked to narrow down what the web ‘is’, is a certain
+glee over unity. Grab a (reasonable) device! And a browser! Browse the
+web! From anywhere!</p>
+<p>This doesn’t answer the question and does not match any reality of
+mine. I have reasonable devices in every form factor, and an even larger
+pile of completely unreasonable ones. I use several browsers, but it is
+an exceptional day if two browsers on two different devices behave even
+close to the same.</p>
+<p>Heck, if two browsers run on the same device but gets different
+geolocated source IPs they are served different content on the regular,
+and more so when using choice examples, say between China to Japan or
+whether the almighty Cloudflare deems you worthy or not. That is a
+rather narrow idea of ‘world-wide’.</p>
+<p>For every other click I am supposed to prove my humanity by clicking
+a box or waiting a few seconds while my computer crunch pointless
+numbers. Possibly both.</p>
+<p>So where is it? Hardly in the protocol. Otherwise we could have
+dropped that part of the URL long ago. Even before shifts towards the
+likes of QUIC or TLS (or is it SSL?) becoming ubiquitous, browsers
+implemented a wide range of them, from Gopher and FTP to RTSP.</p>
+<p>You also won’t find it in the myriad of document containers or the
+resources referenced inside. What once was ‘Flash’ or ‘Silverlight’ is
+now an exercise in computing necromancy to relive. Is that javascript of
+yours following ECMAScript.1997 or 2025?. One day you might get to see
+that PNG as JXL, if the Gods so decide.</p>
+<p>If you are not big on appealing to the authority of the W3C, what you
+are left with now are the links and how people use them. As we implied
+previously, the properties of ‘links’ and how they are discovered and
+enable discovery largely controls what kind of web that emerges.</p>
+<h2 id="tangent-striking-dischord">Tangent striking dischord</h2>
+<p>Discord is an interesting phenomenon that deserves to be included
+here for a handful of reasons. I will fight the urge to attempt a larger
+breakdown, but it does serve as a connection to the BBS story from
+before, albeit in sheep’s clothing.</p>
+<p>To the owners it is probably the happiest of little accidents, just
+like the Covid pandemic was to Slack. The numbers displayed on Wikipedia
+and friends are probably imaginary, but suggestions around 3 million
+accounts in 2016 to well over 500 million in 2025, and a little less
+than that actually active, seem reasonable. That
+is quite something for what was basically paratext and coordination
+around gaming – maybe the ‘Linux desktop’ could learn something from
+this.</p>
+<center><figure><img src="discord.png"><figcaption>
+Discord 'BBS' Client UI
+</figcaption></figure></center>
+<p>The connection to the BBS story is that it gives you a turnkey
+solution for spinning up your own ‘personal’ ‘server’. In reality it is
+anything but, merely a namespace where you only get to partially define
+a small set of the rules, but at least you get to pick an icon or
+something.</p>
+<p>The actual agency is more like the old surveillance camera meme:</p>
+<center><img src="dance.jpg"></center><br/>
+<p>Technically it is completely uninspired. The browser story is
+Electron as a bodge patchset on top of some dull variant of Chromium.
+Somehow it is always <em>my lucky day</em> when launching as ‘pretend
+consent’ language to force you to update whatever to whatever just to
+then automatically download some more updates.</p>
+<p>The linking story is somehow worse than plain web. First you have one
+form for local object link embedding. That one is unlikely to be
+externally content addressable URLs, thus not shareable.</p>
+<p>Then you have pseudo-resolution of regular URLs (into ‘previews’)
+that then gets forwarded to another browser, even though that is most
+likely the same code you were already running.</p>
+<p>Its search story is spartan but also telling; a basic command-line
+with some magical prefixes with search space limited to that of the
+current ‘server’. I suspect it is very deliberately so before IPO, and
+that a possible sell later is both training data when all other wells
+have gone dry, and a chatbot interface to deliver masqueraded ads and
+bias to some; dark secrets to others, all based on what- and who- you
+are willing to pay.</p>
+<p>That something like the TOS violation <a
+href="https://searchcord.io">Searchcord</a>, managed to spark anger and
+controversy over basic search of partial indexing <em>across</em> public
+servers (that opted in!) is also telling of the average user
+expectation.</p>
+<p>Content wise it is a hotspot for the usual uninteresting filth like
+grooming; violence; expressions of carnal desires; bullying and
+brigading. That is something of a variable to monitor as part of a
+larger health and sanity check. If it is completely absent I get
+suspicious. If it is overflowing, I walk away.</p>
+<p>Still, even though the presentation has all the personality of a wet
+fart captured in a bag and painted grey, it is my goto for some slim
+chance of an actual interaction with an actual person over a niche
+interest. That is not gaming paratext, but areas as diverse as CNC
+Machinery, Pinball Repair, Laser engraving, Electronics and Reverse
+Engineering.</p>
+<p>My point is that even though the building blocks and overall purpose
+is wrong - a strong and playful human connection is still possible and
+can spring up in the most unlikely of places. We’ll need that going
+forward.</p>
+<h1 id="a12-as-protocol">A12 as protocol</h1>
+<p>Time to get technical and cover the last building block before also
+getting practical. The base A12 protocol was introduced here: <a
+href="https://arcan-fe.com/2023/11/18/a12-visions-of-the-fully-networked-desktop/">A12:
+Visions of the fully networked desktop</a>.</p>
+<p>It provides means for sharing an interactive media source (like an
+application window or composited desktop) to a sink in either a push
+based configuration, like how X11 remoting worked, or a pull one like
+VNC, RDP, or SSH would.</p>
+<p>That is done over one of many transfer channels, each being
+unidirectional and coupling a possible video, audio and binary ‘blob’
+stream corresponding to source windows.</p>
+<p>The philosophy was that of ‘one desktop, many devices’. This means
+having individual devices be responsible for providing one or many
+sources over a network, and the desktop finding and composing them
+together as seamlessly as possible.</p>
+<p>Among its building blocks is the ability to redirect a source from
+one sink to another while it is still running. This was demonstrated
+already back in 2019 by ‘dragging a living window from one machine to
+another’ as seen in the clip below.</p>
+<center><video controls>
+	<source src="https://videos.files.wordpress.com/G3vQbGS0/bringup_hd.mp4" type="video/mp4">
+	</video></center>
+<p>There is also an optional extension to the protocol that enables
+previously paired sources and sinks to find each other again by
+broadcasting sets of challenge hashed public keys backed by petnames.
+This turns cryptographic identity into the link itself.</p>
+<p>This avoids having to rely on DNS, DHCP provided hostnames, mDNS or
+other naming services for local (re-) discovery.</p>
+<p>That is not enough for what we need here, and that brings us to the
+final extension. It introduces a third possible role, the directory. It
+act as a rendezvous for discovery; traffic relaying; NAT traversal;
+shared and private file/state store; application hosting and source/sink
+match-making.</p>
+<p>The directory server forms a messaging and storage namespace for each
+hosted application. By default this is broadcast between all sinks
+running an application. This works for light collaboration and
+coordination. The reference desktop environment for Arcan, Durden, uses
+this to synchronise clipboard and share input devices.</p>
+<p>For something more refined we can slot in a directory server side
+control application to match. It uses the same structure as a regular
+Arcan application, but its role is to coordinate and regulate
+communication and to mediate access to other networked resources.</p>
+<p>Such resources can be those that are necessary to the dynamic side of
+the application itself, like hosted media, indexing and search.</p>
+<p>To achieve that there are some special functions in the scripting API
+that we will return to in the ‘Developer Story’ section. Two of
+particular note are <code>link_target</code> and
+<code>reference_target</code>. Those lets us define different kinds of
+links.</p>
+<p>This leads us to the next section, as we can now form webs.</p>
+<h1 id="a12-web">A12 Web</h1>
+<p>We have reached the philosophy of ‘the desktop, reaching out’ similar
+to the BBS as covered in ‘the old ways’ to counter the problems from ‘a
+frayed web of separate worlds’ and either sizzle out into obscurity or
+create new terrifying problems – we all know where roads paved with good
+intentions might lead.</p>
+<p>To be more direct and practical we will explain things using the
+command-line tooling as a starting point. For development purposes, we
+have hosted an Arcan directory server at arcan.divergent-desktop.org for
+years.</p>
+<p>Using something like:</p>
+<pre><code>arcan-net arcan.divergent-desktop.org explain</code></pre>
+<p>If there is a cached / petnamed entry already in the local keystore,
+e.g. ‘dd’:</p>
+<pre><code>arcan-net dd@ explain</code></pre>
+<p>Would:</p>
+<ol type="1">
+<li>Create an outbound a12-connection to
+arcan.divergent-desktop.org.</li>
+<li>Generate an authentication keypair and query for trust unless known
+(TOFU).</li>
+<li>Issue a LIST command with [notify] enabled.</li>
+<li>Wait for a reply with a name field that matches ‘explain’.</li>
+<li>Issue a download request for key-associated state matching package
+ID from #4.</li>
+<li>Issue a download request for the package ID from #4.</li>
+<li>Verify integrity of package from #6.</li>
+<li>Verify authenticity of package compared to signature in manifest
+from #7.</li>
+<li>Unpack into temporary storage.</li>
+<li>Start runner process with sandboxing and I/O transfer channels.</li>
+<li>Inject any state from #5 and signal runner to execute.</li>
+<li>Join directory messaging group matching ID from #4.</li>
+<li>Map messages and dynamic resource access between runner and
+directory until termination.</li>
+<li>Cleanup and transfer state.</li>
+</ol>
+<p>The ‘until termination’ point has three possible triggers. First one
+is the user simply shutting the application down. That would create a
+snapshot of application-persistent key-value pairs and upload into a
+matching slot from #5.</p>
+<p>The other is that an updated version of the application appears (that
+would be signalled due to the notify- flag from the LIST command in #3).
+The default behaviour then is to initiate a download of the update
+matching steps (5,7,8,9) and have the runner store-restore state to
+itself.</p>
+<p>The last is on a scripting error causing termination. The runner can
+be instructed to continue regardless; to snapshot, shutdown and retry;
+to rollback to a previous version. With any of these options the runner
+may also send a report rather than (possibly broken) state as per
+#14.</p>
+<p>At this stage there is already a number of deviations from the
+hypertext transport way of doing things, and we have only taken a peek
+at the basics. Outside of the actual package format and Steps 5 and 13,
+the chain above is generic enough that it could as well have been a
+model for a mobile app store.</p>
+<p>First, any code and necessary ‘offline first’ data is present in the
+initial package transfer. Its size and checksum is known as part of the
+LIST command so caching code+data is trivial. Package contents are
+signed, as is client managed state; altering either on the server side
+is a distinguishable error condition.</p>
+<p>While hotly debated internally, the engine blocks any script loads
+outside of the signed package along with a small curated set of builtin
+ones. There is no facility ‘hide code in strings and unpack into eval()’
+form of getting unsigned code to run and therefore no ‘middleboxes
+injecting code’ adtech style tampering.</p>
+<p>Second, any state store is deferred to the user and their decision to
+leverage (or not) an authentication key-bound server side store. There
+is no need for neither <code>cookies</code> nor a ‘login’ form -
+authentication primitives for the connection carry over to the
+application layer and, if a server side processor is attached, salted to
+an application-bound identifier as part of the infrastructure.</p>
+<p>Third, traffic is owned by the hosting directory. This is a big shift
+and ties heavily into the linking story. The engine configuration for
+the case we discuss here gets its primary traffic through either
+<code>arcan-net</code> or <code>afsrv_net</code> when the outer
+application also runs the desktop itself. These, in turn,
+<em>exclusively</em> communicate with the specified directory.</p>
+<p>This calls for a short example to get any further. Say that you have
+an A12 web app that is about image sharing and communication around
+shared images with friends.</p>
+<p>The general UI, layouting and chat overlay is handled by the static
+signed appl package. Dynamic chat updates come through message passing
+events. The actual images do not make sense to share in the bundle
+expected to load/run at startup, so they are retrieved on demand from
+the server. In the old HTML world, that would be something like:</p>
+<pre><code>&lt;img src=&quot;https://some.site/path/image_name.png?bunch_of_state_dont_leak&quot;&gt;</code></pre>
+<p>In an arcan appl, that would be:</p>
+<pre><code>local stdin = net_open(&quot;@stdin&quot;, net_callback_handler)
+local image_file = open_nonblock(stdin, {}, &quot;image_name&quot;)
+load_image_asynch(image_file, image_callback_handler)</code></pre>
+<p>The asynchronous event handlers and transfer queueing hints have been
+omitted for brevity. Here, <code>net_open</code> gives a reference
+handle to the current network connection. Then it is used to initiate a
+non-blocking serialised read of <code>image_name</code> that gets
+forward to image decoding.</p>
+<p>All resource requests follow this pattern. The directory server is
+able to route / cache / load whatever is necessary to fulfill a request,
+and the reference implementation has several options for this, but the
+point is that the directory owns the traffic.</p>
+<p>For the client end this means that network filtering and monitoring
+can be very aggressive and request record/replay is trivial for both
+archival and development purposes.</p>
+<h2 id="linking">Linking</h2>
+<p>We finally have enough context to discuss links. The linking model
+here has two forms: “unified” and “referential”. The referential link is
+user facing, so we start there.</p>
+<p>When a connection is made over A12, the initial handshake covers the
+expected local and remote roles: ‘Source’, ‘Sink’ or ‘Directory’. When
+hosting a directory server, you can specify outbound referential links
+through the <code>reference_directory('myfriend')</code> function call
+in the config scripting API.</p>
+<p>This will create a worker that makes an outbound connection, and when
+this worker is alive and authenticated, it will be among the results
+sent in response to the LIST command.</p>
+<p>This allows local clients to open ‘myfriend’, either tunneled or
+redirected. The local and remote directory workers transfer public keys
+and other extended authentication primitives for ‘myfriend’ to
+transitively trust a new connection to some specified degree.</p>
+<p>We can see a few properties for this kind of link:</p>
+<ul>
+<li><p>Bidirectional, authenticated and revocable - A link can only be
+established if the linked entity agrees to it, and it lives only as long
+as both parties maintain a connection.</p></li>
+<li><p>Typed - A path through directories always terminate at a
+directory, a hosted source, sink, or application and you know what you
+get in advance.</p></li>
+<li><p>Presence is reachability - The linking entity updates its local
+directory to reflect connection changes, and protocol propagates this to
+active clients.</p></li>
+<li><p>Rediscoverable - When walking the path of a link the clients
+learn about public keys of individual directories. The discovery
+protocol extension lets a linked entity be rediscovered even if the link
+itself has been revoked.</p></li>
+</ul>
+<p>This is clearly not without trade-offs. Transitive trust models and
+managing petnames to authentication primitives to stop <a
+href="https://en.wikipedia.org/wiki/Zooko%27s_triangle">Zooko’s
+Triangle</a> can get complicated fast, even for networks of only your
+own devices.</p>
+<p>On the other hand, DNS is not necessary. It is completely possible to
+navigate only through a path of petnames. The idea is that in a
+well-distributed web, we run into <a
+href="https://en.wikipedia.org/wiki/Six_degrees_of_separation">six
+degrees of separation</a>.</p>
+<p>We don’t link to resources within a hosted application. That is
+deliberate. </p>
+<p>Links being contractual sets a low cap on the amount of links that
+are feasible to maintain. That’s a feature, not a bug. The cost to
+resolve grows linearly with the number of directories in a path.</p>
+<p>A unified link is also specified in the config scripting API by
+calling the <code>link_directory('myfriend')</code>. The main difference
+against referential links is that the connection is not visible in the
+client presented list.</p>
+<p>This is because the linking parties form a unified namespace of
+exposed applications and their respective worker processes synch host
+applications, files and instance server side script runners as
+needed.</p>
+<h2 id="search-and-indexing">Search and Indexing</h2>
+<p>The last thing on the Web menu here is search in the sense of ‘From
+what we know and can access, what best matches your query?’ and not the
+‘that we or our sponsors think that you should see’ variation.</p>
+<p>The cheap solution is of course to leave it in the hands of
+developers and see what emerges. While that can come as a side effect of
+growth in popularity, part of the ‘many devices, one desktop’ narrative
+means that lower level mechanisms would be useful.</p>
+<p>There are a few parts of the protocol to leverage here.</p>
+<p>One is that binary stream uploads/downloads have a few typed
+alternate slots. One such slot is METADATA. This means that with upload
+permission someone can pre-index/analyse locally, and attach that to the
+server side store going forward. Similarly, a controller providing, for
+example, an image hosting service can see that something does not have
+any metadata attached to it, fire up some analysis tool and attach the
+results itself.</p>
+<p>Another part is that the name part of requests that trigger binary
+stream transfers reserves the ‘.’ prefix for protocol support use. The
+server implementation uses .monitor, for instance, to negotiate an
+interactive debug interface stream and .debug to collect crash dumps
+that have accumulated.</p>
+<p>Another that gets special treatment is ‘.index’. Normally it can be
+downloaded as a means to list files in the private store attached to the
+key you authenticated to. It is also used to list available resources in
+the server-side store assigned to each controller by also specifying the
+namespace identifier that matches the application identifier that the
+controller is assigned to, and that would propagate across a network of
+unified links.</p>
+<p>If you upload a file to ‘.index’ you actually slot in a filter that
+corresponds to your search query for that namespace. This will influence
+future ‘.index’ downloads.</p>
+<p>The server also has an external resolver mechanism. To understand
+this, both file and index resolving first goes to the controller. This
+has the option to reject it, or to forward or remap into its local
+file-store. The later can be substituted for an external resolver that
+takes care of translating to other protocols, e.g. AT, IPFS, Torrent
+with caching. This tactic is also used for implementing unified linking.
+</p><p>There is a lot more to unpack here when it comes to protection
+against abuse and collaboratively reaching an accurate .index that all
+participants can sign off on -- but that is for a different day.</p>
+<h1 id="developer-story">Developer Story</h1>
+<p>With enough protocol nuances in place we can dig into some of the
+practicalities in developing a networked Arcan application, but just
+enough to follow the web story here rather rather than the concrete APIs
+as such. For those there are numerous guides, step-by-step instructions
+and examples already in both Wiki and repository documentation
+format.</p>
+<p>The only thing we need to recall is that an Arcan appl is a set of
+scripts with some minor file- and function name- patterns.</p>
+<p>A minimal form is just this:</p>
+<pre><code>mkdir $ARCAN_APPLBASEPATH/myappl;
+echo &quot;function myappl()\nend\n&quot; &gt; $ARCAN_APPLBASEPATH/myappl/myappl.lua</code></pre>
+<p>Assuming that you have permission to install or update an appl (which
+are different permissions) to a directory server that will host it, all
+you have to do is:</p>
+<pre><code>arcan-net --sign-tag mykey --push-appl myappl somedir@</code></pre>
+<p>This will package, sign and transfer ‘myappl’ to the directory
+pointed to by ‘somedir’ in the current keystore. Creating an entry and
+generating keys can be done with:</p>
+<pre><code>arcan-net keystore somedir host.or.ip</code></pre>
+<p>It will also tell you the public key that the server needs to grant
+permissions to. Setting one up has a lot more nuance to it, but with the
+arcan-net installation you would have a config.lua.example to work from
+and then run:</p>
+<pre><code>arcan-net -c /path/to/my/config.lua</code></pre>
+<p>You can then test-run:</p>
+<pre><code>arcan-net somedir@ myappl</code></pre>
+<p>Which should just become a black window. Keep it running, but at the
+same time let’s push a change that would break it:</p>
+<pre><code>echo &quot;function myappl()
+    bad_function_call()
+ end
+&quot; &gt; $ARCAN_APPLBASEPATH/myappl/myappl.lua
+
+arcan-net --sign-tag mykey --push-appl myappl somedir@</code></pre>
+<p>The already running client downloads/update and it breaks. If
+configured to permit it will create a crash report, upload it and
+rollback to the last known working one.</p>
+<pre><code>arcan-net --get-file myappl .report - somedir@</code></pre>
+<p>That will collect user crash reports, bundle them together and send
+them back to us (and pipe to standard output). The reports are valid Lua
+scripts, so we can have analysis tooling that itself generates an
+appl.</p>
+<p>The same tactic is used for slotting in a controller, just with --push-ctrl
+instead of --push-appl.</p>
+<p>To look at a more advanced example, we will take streaming media playback.
+The full appl code is as follows:</p>
+<pre><code>
+function myapp()
+net_open("@stdin",
+  function(source, status)
+    if status.kind == "connected" then
+      play_media(source)
+    end
+  end
+  )
+end
+
+function play_media(ref)
+  local fio = open_nonblock(ref, {}, "appl:/test")
+  launch_decode(nil, "protocol=media",
+    function(src, status)
+      if status.kind == "bchunkstate" then
+        open_nonblock(src, {}, fio)
+      elseif status.kind == "resized" then
+        show_image(src)
+        resize_image(src, status.width, status.height)
+      end
+    end
+  )
+end
+</code></pre>
+<p>The first thing to note is the <code>net_open</code> call. This explicitly says
+that we want to access and communicate with the directory that it was downloaded
+from. Should that call fail, we can assume to be running offline.</p>
+<p>The <code>play_media</code> function pairs two asynchronous processes. The
+<code>open_nonblock</code> part is used for non-blocking asynchronous file
+input/output, both ones from within the appl package; from user-defined
+namespaces and through existing processes via a reference handle.</p>
+<p>The first call goes through the handle to the network connection, and the
+<i>appl:/</i> prefix tells it to go through the controller side application
+specific namespace. Any extra controls about transfer
+queueing/buffering/parallelisation preferences would go into the passed option table.</p>
+<p>The <code>launch_decode</code> part will spawn a media decoding process,
+and by not providing it with direct input it will send a set of extensions it
+supports (bchunkstate), that we ignore here and just pair with the resource
+reference we got from previous <code>open_nonblock</code> call. On the first
+'resize' event we set the associated video object to visible and size to match
+the source dimensions.</p>
+<p>Let's slot in a matching controller:</p>
+<pre><code>
+function myapp()
+end
+
+function myapp_load(cl, resource)
+  if resource == "test" then
+    return "test.mp4"
+  end
+end
+
+function myapp_store(cl, resource)
+-- block all attempts at storing files
+end
+</code></pre>
+
+<p>The <code>_load</code> entrypoint will be triggered when the client <code>open_nonblock</code>
+is issued. Here we map it to an actual file in the server-side store. This is where we
+can add additional permission checks or selection logic. This is where the previously
+mentioned 'external resolver' also fit, if the <code>config.lua</code> set for the server
+would say:</p>
+<pre><code>
+function ready()
+  local resolver =
+    launch_resolver("/some/executable",
+                    function(source, status)
+                    end
+                   )
+  appl_set_resolver("myapp", resolver)
+end
+</code></pre>
+<p>The mapped <code>test.mp4</code> request would be forwarded to the process of
+<code>/some/executable</code> where we can have advanced mapping to other protocols and
+storage solutions.</p>
+
+<p>Let's do something more advanced. We add an arcan-shmif client to the server-side policy
+database: <code>arcan_db add_target BIN xserver /usr/bin/Xarcan -exec wmaker</code>. Then,
+in the controller we add the following function:</p>
+
+<pre><code>
+function myapp_join(cl)
+  launch_target(cl, {}, "xserver",
+    function(source, status)
+    end
+  )
+end
+</code></pre>
+
+<p>As soon as a client joins, the server would spawn an instance of an Xserver with the
+'WindowMaker' window manager attached. This makes a loopback connection and registers
+as a hidden source only visible to the specified client. The client gets a notification
+that the source is available, and that would translate to a <code>segment_request</code>
+event in the <code>net_open</code> event handler. If it accepts it:</p>
+<pre><code>
+net_open("@stdin",
+function(source, status)
+  if status.kind == "segment_request" then
+    accept_target(640, 480, event_handler)
+  end
+end
+)
+</code></pre>
+<p>We now have the means to composite and interact with the source as if it had been
+launched locally.</p>
+<p>All of this has been assuming that the client end has the Arcan stack installed and
+available. This might not be the case for weaker 'thin' kiosk like devices or in a more
+limited context, like one of those horrid vendor locked app ecosystems. Should
+the full stack be present on the directory server however, and the
+<code>config.permissions.applhost</code> option be set to a tag (group)
+matching your authentication key, a simplified viewer that only implements the
+a12 protocol parts, like <a href="https://smash.tase.lv/doc/trunk/doc/home.md">Smash</a>,
+could be used if the client request the appl as a source and not as an appl
+package download. This would cause the server to spawn an instance of Arcan
+with a loopback connection as a directed source to the specific client.</p>
+
+<p>The purpose of bringing all this up here is not as a practical guide,
+but to provide enough context to highlight a few things:</p>
+<ol type="1">
+<li><p>The tooling to browse, host and develop is the same. They are a
+property of the network solution itself, not ‘browser:developer
+tools’.</p></li>
+<li><p>Updates are atomic and signed, making life much more difficult for parasitic intermediaries.</p></li>
+<li><p>Every form of communication is explicit, from link contracts to how the appl communiate.</p></li>
+<li><p>The execution form is local-first, into locally-hosted, into networked.</p></li>
+<li><p>The scaling model is small nodes, large networks.</p></li>
+<li><p>The 'frontend', 'backend' and server development model is one and the same.</p></li>
+<li><p>Both client appl and controller are composable due to the naming scheme.</p></li>
+</ol>
+<h1 id="in-closing">In Closing</h1>
+<p>There is a lot of technical details omitted here around decisions and
+trade-offs and there is yet a small time window for change before all this is
+locked-in, especially around server side APIs and small-scale payment
+processing (with GNU taler being a strong candidate) to avoid the 'need' (they
+will always find a way) for Ad-tech parasites.</p>
+<p>Other future plans involve preserving and translating current web contents
+into this, with tooling for layering in collaborative features over the
+contents. There is still ample room to join in and play around like it is the
+90ies again, for a timeline that doesn't look so dark and grim as the current
+one does. </p>
+<p>That said, a substantial goal for all of this is personal agency over any
+kind of mass adoption -- I am stubborn, not naive. That anyone outside of a
+small group of tech die hards would go all Yippee Ki-Yay over this is a
+moonshot and that is fine.</p><p>There are a number of places in my life and
+home where the current web- and browser- story will be pushed out. Places like
+my network cameras, heat pump HMI, various maker devices, home theater, gaming
+gear, mobile devices and so on. If I can only revert that I might at least
+tolerate that I still have to order groceries in some throwaway browser on a
+throwaway device. At least for now. <footer>
+  <div class="container">
+    <div class="row biography">
+      <div class="col-sm-4">
+        <h2>who am i</h2>
+        <p>A reverser - someone trying to look up the skirt of nature with the help of computing. <i>Humani nil a me alienum puto</i></p>
+      </div>
+      <div class="col-sm-4">
+        <h2>what is this</h2>
+        <p>This blog covers design, philosophy and reflections from a life long search for increased computing agency. It is the high level counterpart to the technical posts at <a href='https://arcan-fe.com'>Arcan</a> and the engineering at <a href='https://systemicsoftwaredebugging.com'>Systemic Software Debugging</a></p>
+      </div>
+      <div class="col-sm-4">
+        <h2>where am i</h2>
+
+
+          <div>
+            <a href="https://codeberg.org/letoram">
+              <span class="username">codeberg//letoram</span>
+            </a>
+          </div>
+
+
+          <div>
+            <a href="https://infosec.exchange/@letoram">
+              <span class="username">mastodon:infosec.exchange@letoram</span>
+            </a>
+          </div>
+
+
+
+      </div>
+    </div>
+
+    <div class="row copyright">
+      <center></center>
+    </div>
+
+  </div>
+</footer>
+  </body>
+</html>
