@@ -194,9 +194,9 @@ projects, as they have the bandwidth to spare for self-promotion.</p>
 rebrand as their own, conveniently forget to give credit when due and then get
 upset when the LLM crowd do the same -->
 
-<p>With the AI variety of slop entering the scene, I suspect LLM use will warp
+<p>With the AI variety of slop entering the scene, I suspect LLM use will twist
 into a necessity. The code current models can emit may often have better
-quality than what the prompter would be able to produce by themselves -- the
+quality than what the prompter would be able to produce by themselves, but the
 iterative accumulation tells a different story.</p>
 
 <p>We can easily see plenty of projects that snowball in size and commit rate.
@@ -256,13 +256,13 @@ we designed and implemented programming languages. It is also why we did not
 just stick to pure math or start with natural language.</p>
 
 <p>A thing about programming languages is that being competent at writing
-programs in is vastly different from being competent at reading what others
+programs is vastly different from being competent at reading what others
 have written, and even more different from reviewing what others have
 written.</p>
 
-<p>I rarely have the mindset to competently review code and plan accordingly,
-and I'm much more apt at quickly extracting structure, design intent and
-architecture in foreign code bases than I'm at writing my own code.</p>
+<p>I rarely have the mindset to competently review code and plan accordingly.
+I'm much more apt at quickly extracting structure, design intent and
+architecture from foreign code bases than I'm at writing my own code.</p>
 
 <p>The best reviewer I know could not fizzbuzz his way out of a box. Reviewing
 much more than 400 lines of code or so would leave him mentally exhausted enough
@@ -363,9 +363,8 @@ and their timbre changes with both the weather and the chill of my breath.</p>
 
 <p>Due to the imprecision of their inputs (natural language and noisy numbers)
 and the nature of their processing, LLMs carry the chaos of the worst of
-instruments; like trying to play the theremin with your dick (or other
-gender-identity-appropriate appendage) while windsurfing a tsunami wave packed
-with hungry sharks.</p>
+instruments; like trying to play the theremin with your dick while windsurfing
+a tsunami wave packed with hungry sharks.</p>
 
 <p>I have actually seen a performance of the first part of that scenario, and
 can say that the novelty grows old and wrinkly really fast. It also doesn't
@@ -459,7 +458,7 @@ modalities. The important bit is, to paraphrase Neal Stephenson's <i>Snow Crash<
 
 <p>My point in all this is that sure, it is fair to accept that there is a
 wider gamut of what makes up intelligence. It isn't unreasonable to assume
-that something that fits falling inside that gamut can emerge from a sterile,
+that something that fits inside that gamut can emerge from a sterile,
 mathematised toy neuron -- at a tiny fraction of the connectivity, detached
 from flesh, sidestepping millions of years of evolution. This is an
 intelligence trained and taught by a firehose of all things digital, but never
@@ -493,12 +492,12 @@ put it in the hands of something that specialises in running what we already
 know through an information blender at electron speed just to see the results
 instantly, if not sooner.</p>
 
-<p>In the rapidly fading tradition Chinese martial arts there are a wide range of
-styles that build off a handful of fighting axioms. These axioms expand into
-principles and are packed into educational sets as forms and exercises with
-short feedback loops.</p>
+<p>In the rapidly fading traditional Chinese martial arts there are a wide
+range of styles that build off a handful of fighting axioms. These axioms
+expand into principles and are packed into educational sets as forms and
+exercises with short feedback loops.</p>
 
-<p>In 'Wing Chun' the first training set is called, 'Siu Lim Tao'. This
+<p>In 'Wing Chun' the first training set is called 'Siu Lim Tao'. This
 translates to 'the little idea'. The enthusiastic student, much like the
 idea-haver, will quickly imitate the superficial motions, try a few of the
 tricks and swiftly move on to the next one. Those that fail to grasp the actual
@@ -1030,20 +1029,20 @@ The most recurring ones are:</p>
 		is the easiest by far. When the number of identities grow, faces start to
 		distort, their motions synchronise, etc.</li>
 		<li><b>Hyper-specific Cameras</b> - The most impactful way of increasing
-			quality is to specific about camera lens parameters, exposure-times,
-			movement actions matching a predefined vocabulary (arcs, tracks,
-		pedestals, ...). </li>
-		<li><b>Small changes, large consequences</b> - To reduce the amount of
-			compute needed you have to work with lower resolutions and shorter clip
-			durations. When getting results that match what you want, increasing just
-			the target resolution and number of refinement passes the results can
-			still end up radically different against the same seed and inputs.</li>
+			quality is to be very specific about camera lens parameters,
+			exposure-times, movement actions matching a predefined vocabulary (arcs,
+		tracks, pedestals, ...). </li> <li><b>Small changes, large consequences</b>
+		- To reduce the amount of compute needed you have to work with lower
+		resolutions and shorter clip durations. When getting results that match
+		what you want, increasing just the target resolution and number of
+		refinement passes the results can still end up radically different against
+	the same seed and inputs.</li>
 </ul>
 
 <p>All in all the model behaves more like a visual mixer and chaotic
 synthesiser. Pretrained abstractions dominate, e.g. '<Subject 1> slides his
 left hip in, turns and performs a Judo uchi-mata' is more likely to work than
-specifying the same action limb my limb.</p>
+specifying the same action limb by limb.</p>
 
 <p>When someone puts in the effort, it gets very difficult to tell something
 generated from regular computer-manipulated content apart. You don't have to be
@@ -1079,17 +1078,17 @@ only tenable solution for VRAM is to store the last n frames of the latent
 representation and re-inject as starting input for the next clip.</p>
 
 <p>These transitions are rarely completely seamless, even if they look like
-that at first, if you're lucky. For every chained clip there is some loss, and
-after three-four times there is so much audio/visual degradation and semantic
-drift that the results are practically useless. If you re-inject the generated
-audio/video instead of the latent form it goes down even further. The parallel
-to the language-in language-out form is context window compaction by
-summarising the current context and start processing with that as input.</p>
+that at first. For every chained clip there is some loss, and after three-four
+times there is so much audio/visual degradation and semantic drift that the
+results are practically useless. If you re-inject the generated audio/video
+instead of the latent form it goes down even further. The parallel to the
+language-in language-out form is context window compaction by summarising the
+current context and start processing with that as input.</p>
 
 <p>While I don't think it's the actual intent, these models are currently
 perfectly tailored for short-form slop. This is already rampant, if not
 outright dominant, on TikTok. There is an ongoing race to get this to realtime
-and better generation. When this becomes cost-efficient, live-streaming
+and better generation. When that becomes cost-efficient, live-streaming
 services like camshows and gaming 'streamers' on Twitch are next in line. </p>
 
 <h2 id="memoriam">In Memoriam</h2>
